@@ -1,5 +1,6 @@
 <nav aria-label="Principal">
   <ul>
+    <li><a href="home.html">Home</a></li>
     <li><a href="1. GESTION_DE_DOCUMENTOS.html">Gestión de docmentos</a></li>
     <li><a href="2. GESTION_DE_ENLACES.html">Enlaces</a></li>
     <li><a href="3. HISTORIAL_DE_REGISTROS.html">Historial</a></li>

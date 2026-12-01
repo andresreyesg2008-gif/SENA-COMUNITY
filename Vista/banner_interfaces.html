@@ -1,0 +1,277 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión</title>
+
+    <!-- CSS -->
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        /* Menú lateral */
+
+        .sidebar {
+            width: 260px;
+            background: #1e293b;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 25px;
+        }
+
+        /* Botones principales */
+
+        .sidebar button {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 10px;
+            background: #334155;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .sidebar button:hover {
+            background: #475569;
+        }
+
+        /* Submenús */
+
+        .submenu {
+            display: none;
+            padding-left: 15px;
+        }
+
+        .submenu a {
+            display: block;
+            padding: 12px;
+            color: #cbd5e1;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .submenu a:hover {
+            background: #475569;
+        }
+
+        /* Área de contenido */
+
+        .main-content {
+            flex: 1;
+            padding: 15px;
+            min-width: 0;
+        }
+
+        iframe {
+            width: 100%;
+            height: calc(100vh - 30px);
+            border: none;
+            border-radius: 10px;
+            background: white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MENÚ LATERAL -->
+
+    <aside class="sidebar">
+
+        <h2>Voceros SENA</h2>
+
+        <!-- Gestión documental -->
+
+        <button onclick="toggleMenu('documentos')">
+            Gestión documental ▼
+        </button>
+
+        <div id="documentos" class="submenu">
+
+            <a onclick="cargarPagina('1. GESTION_DE_DOCUMENTOS.html')">
+                Gestion de Documentos
+            </a>
+
+            <a onclick="cargarPagina('2. GESTION_DE_ENLACES.html')">
+                Gestión de enlaces
+            </a>
+
+            <a onclick="cargarPagina('3. HISTORIAL_DE_REGISTROS.html')">
+                Registros
+            </a>            
+            
+            <a onclick="cargarPagina('4. REGISTRO_DE_NOVEDAD.html')">
+                Novedad
+            </a>
+            <a onclick="cargarPagina('5. CONSULTA_DE_NOVEDADES.html')">
+                Consulta de novedad
+            </a>
+
+        </div>
+
+
+        <!-- Administración, usuarios y fichas -->
+
+        <button onclick="toggleMenu('novedades')">
+            Administración, usuarios y fichas ▼
+        </button>
+
+        <div id="novedades" class="submenu">
+
+            <a onclick="cargarPagina('6 registro de usuario.html')">
+                Registro de ususario
+            </a>
+
+            <a onclick="cargarPagina('7 registro de inasistencias.html')">
+                Inasistencias
+            </a>
+
+            <a onclick="cargarPagina('8. gestion de usuario.html')">
+                Usuario
+            </a>            
+            
+            <a onclick="cargarPagina('9 gestión de roles.html')">
+                Roles
+            </a>
+            <a onclick="cargarPagina('10 gestión de fichas.html')">
+                Fichas
+            </a>
+
+        </div>
+
+
+        <!-- Integrantes, vocerías y consultas -->
+
+        <button onclick="toggleMenu('administracion')">
+            Integrantes, vocerías y consultas ▼
+        </button>
+
+        <div id="administracion" class="submenu">
+
+            <a onclick="cargarPagina('11 registro de integrantes.html')">
+                Integrantes
+            </a>
+
+            <a onclick="cargarPagina('12 gestión de voceros.html')">
+                Voceros
+            </a>
+
+            <a onclick="cargarPagina('13 búsqueda de información y filtracion.html')">
+                información
+            </a>            
+            
+            <a onclick="cargarPagina('15 Actualización de información.html')">
+                Actualización de información
+            </a>           
+        </div>
+
+
+         <!-- Comunicados y notificaciones -->
+
+        <button onclick="toggleMenu('Comunicados y notificaciones')">
+            Comunicados y notificaciones ▼
+        </button>
+
+        <div id="Comunicados y notificaciones" class="submenu">
+
+            <a onclick="cargarPagina('17 Publicación de comunicados.html')">
+                Publicacion de comunicados
+            </a>
+
+            <a onclick="cargarPagina('19 Notificaciones.html')">
+                Notificaciones
+            </a>                   
+        </div>
+
+         <button onclick="toggleMenu('justificaciones, soporte y Calidad')">
+            justificaciones, soporte y Calidad ▼
+        </button>
+
+        <div id="justificaciones, soporte y Calidad" class="submenu">
+
+            <a onclick="cargarPagina('21 Registro de justificaciones y Carga de archivos de soporte.html')">
+                Registro de justificaciones y Carga de archivos de soporte
+            </a>
+
+            <a onclick="cargarPagina('23 Gestión y seguimiento de novedades.html')">
+                Gestión y seguimiento de novedades
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="main-content">
+
+        <iframe
+            id="visor"
+            src="pages/inicio.html"
+            title="Módulos del sistema">
+        </iframe>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Abrir y cerrar submenús
+
+        function toggleMenu(id) {
+
+            const menu = document.getElementById(id);
+
+            if (menu.style.display === "block") {
+
+                menu.style.display = "none";
+
+            } else {
+
+                menu.style.display = "block";
+
+            }
+
+        }
+
+
+        // Cargar archivos HTML dentro del iframe
+
+        function cargarPagina(ruta) {
+
+            const visor = document.getElementById("visor");
+
+            visor.src = ruta;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+```
