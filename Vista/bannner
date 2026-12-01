@@ -1,0 +1,24 @@
+<nav aria-label="Principal">
+  <ul>
+    <li><a href="1. GESTION_DE_DOCUMENTOS.html">Gestión de docmentos</a></li>
+    <li><a href="2. GESTION_DE_ENLACES.html">Enlaces</a></li>
+    <li><a href="3. HISTORIAL_DE_REGISTROS.html">Historial</a></li>
+    <li><a href="4. REGISTRO_DE_NOVEDAD.html">Novedades</a></li>
+    <li><a href="5. CONSULTA_DE_NOVEDADES.html">Consulta</a></li>
+    <li><a href="6 Registro de usuario.html">Registro</a></li>
+    <li><a href="7 Registro de inasistencias.html">Inasistencias</a></li>
+    <li><a href="8. gestion de usuario.html">Usuario</a></li>
+    <li><a href="9 Gestión de Roles.html">Roles</a></li>
+    <li><a href="10 Gestión de fichas.html">Fichas</a></li>
+    <li><a href="11 Registro de integrantes.html">Integrantes</a></li>
+    <li><a href="12 Gestión de voceros.html">Voceros</a></li>
+    <li><a href="13 Búsqueda de información Y filtracion.html">Busqueda</a></li>
+    <li><a href="15 Actualización de información.html">Actualización</a></li>
+    <li><a href="16 Inicio de sesión.html">Inicion de sesión</a></li>
+    <li><a href="17 Publicación de comunicados.html">Comunicados</a></li>
+    <li><a href="18 Consulta de comunicados.html">Consulta de comunicados</a></li>
+    <li><a href="19 Notificaciones.html">Notificaciones</a></li>
+    <li><a href="21 Registro de justificaciones y Carga de archivos de soporte.html">Registro de justificaciones</a></li>
+    <li><a href="23 Gestión y seguimiento de novedades.html">Gestion de novedades</a></li>
+</ul>
+</nav>
